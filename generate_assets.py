@@ -239,7 +239,7 @@ def generate_stack(is_dark):
             <g opacity="0">
                 <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="4.5s" fill="freeze" />
                 <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" dur="0.5s" begin="4.5s" fill="freeze" />
-                <rect class="box" x="0" y="0" width="230" height="120"/>
+                <rect class="box" x="0" y="0" width="230" height="140"/>
                 <g>
                     <text class="mono accent" x="15" y="25">AI &amp; Models</text>
                     <text class="mono" x="15" y="50">LLMs • RAG</text>
@@ -253,13 +253,14 @@ def generate_stack(is_dark):
             <g opacity="0">
                 <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="4.8s" fill="freeze" />
                 <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" dur="0.5s" begin="4.8s" fill="freeze" />
-                <rect class="box" x="250" y="0" width="230" height="120"/>
+                <rect class="box" x="250" y="0" width="230" height="140"/>
                 <g>
                     <text class="mono accent" x="265" y="25">Core Engineering</text>
                     <text class="mono" x="265" y="50">Python • SQL</text>
                     <text class="mono" x="265" y="70">FastAPI • Flask</text>
                     <text class="mono" x="265" y="90">LangChain • LlamaIndex</text>
                     <text class="mono" x="265" y="110">ChromaDB • Pinecone</text>
+                    <text class="mono" x="265" y="130">Playwright</text>
                 </g>
             </g>
 
@@ -267,7 +268,7 @@ def generate_stack(is_dark):
             <g opacity="0">
                 <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="5.1s" fill="freeze" />
                 <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" dur="0.5s" begin="5.1s" fill="freeze" />
-                <rect class="box" x="500" y="0" width="240" height="120"/>
+                <rect class="box" x="500" y="0" width="240" height="140"/>
                 <g>
                     <text class="mono accent" x="515" y="25">Data &amp; Cloud</text>
                     <text class="mono" x="515" y="50">AWS • Docker • GCP</text>
@@ -280,7 +281,7 @@ def generate_stack(is_dark):
     </g>
     """
     path = "assets/dark/stack.svg" if is_dark else "assets/stack.svg"
-    create_svg(path, 800, 220, is_dark, content)
+    create_svg(path, 800, 240, is_dark, content)
 
 def generate_projects(is_dark):
     accent = "#58a6ff" if is_dark else "#0969da"
@@ -296,64 +297,122 @@ def generate_projects(is_dark):
     path_header = "assets/dark/projects_header.svg" if is_dark else "assets/projects_header.svg"
     create_transparent_svg(path_header, 800, 80, is_dark, header_content)
 
-    # 2. Individual Projects as Cards (Width 395px, perfectly aligns side-by-side)
-    p1 = f"""
-    <g transform="translate(10, 10)">
-        <circle cx="15" cy="15" r="5" fill="#238636">
+    # 2. Individual Projects as Cards (Width 395px, aligns side-by-side; final live card spans full width)
+    projects = [
+        {
+            "filename": "project_1.svg",
+            "title": "AutoPlaytest",
+            "desc": "AI UI test agent with live web console.",
+            "meta": "Stack: TypeScript / Playwright / Docker",
+            "is_live": False,
+            "delay": "5.5s",
+        },
+        {
+            "filename": "project_2.svg",
+            "title": "ReviveCV",
+            "desc": "Git + CI/CD platform for career resumes.",
+            "meta": "Stack: FastAPI / React / Ollama",
+            "is_live": False,
+            "delay": "5.6s",
+        },
+        {
+            "filename": "project_3.svg",
+            "title": "DesearchAI",
+            "desc": "Multi-agent AI research &amp; debate system.",
+            "meta": "Stack: FastAPI / React / FAISS / Ollama",
+            "is_live": False,
+            "delay": "5.7s",
+        },
+        {
+            "filename": "project_4.svg",
+            "title": "KnowAI_v1",
+            "desc": "AI Knowledge Assistant integrating LLMs.",
+            "meta": "know-ai-news.vercel.app",
+            "is_live": True,
+            "delay": "5.8s",
+        },
+        {
+            "filename": "project_5.svg",
+            "title": "Comment Data Analysis",
+            "desc": "API-free YouTube comment NLP dashboard.",
+            "meta": "Stack: Python / Streamlit / Plotly",
+            "is_live": False,
+            "delay": "5.9s",
+        },
+        {
+            "filename": "project_6.svg",
+            "title": "Placement Predictor",
+            "desc": "ML dashboard for placement probability.",
+            "meta": "Stack: Python / Flask / Scikit-learn",
+            "is_live": False,
+            "delay": "6.0s",
+        },
+        {
+            "filename": "project_7.svg",
+            "title": "DocQ",
+            "desc": "All format summarizer (Image/PDF/Video).",
+            "meta": "Stack: Python / ML / Flask",
+            "is_live": False,
+            "delay": "6.1s",
+        },
+        {
+            "filename": "project_8.svg",
+            "title": "Autonomous Drone GCS",
+            "desc": "Ground Control System for Pixhawk drones.",
+            "meta": "Stack: Python / OpenCV",
+            "is_live": False,
+            "delay": "6.2s",
+        },
+        {
+            "filename": "project_9.svg",
+            "title": "Voice Assistant",
+            "desc": "Voice agent via Speech &amp; OpenAI API.",
+            "meta": "Stack: Python / APIs",
+            "is_live": False,
+            "delay": "6.3s",
+        },
+        {
+            "filename": "project_10.svg",
+            "title": "Recipe Recommender",
+            "desc": "Suggests recipes from your ingredients.",
+            "meta": "Stack: Python / ML / Flask",
+            "is_live": False,
+            "delay": "6.4s",
+        },
+    ]
+
+    for proj in projects:
+        if proj["is_live"]:
+            dot = """<circle cx="15" cy="15" r="5" fill="#238636">
             <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-        </circle>
-        <text class="mono" x="30" y="20"><tspan class="accent">KnowAI_v1</tspan> [LIVE]</text>
-        <text class="mono-small" x="30" y="45">AI Knowledge Assistant integrating LLMs.</text>
-        <text class="mono-small" x="30" y="65" fill="#238636">know-ai-news.vercel.app</text>
-    </g>"""
-    create_card_svg(f"assets/dark/project_1.svg" if is_dark else f"assets/project_1.svg", 395, 95, is_dark, p1, is_live=True, delay="5.5s")
+        </circle>"""
+            title_xml = f'<tspan class="accent">{proj["title"]}</tspan> [LIVE]'
+            meta_attr = ' fill="#238636"'
+        else:
+            dot = f'<circle cx="15" cy="15" r="4" fill="{accent}"/>'
+            title_xml = f'<tspan class="accent">{proj["title"]}</tspan>'
+            meta_attr = ""
 
-    p2 = f"""
+        card_content = f"""
     <g transform="translate(10, 10)">
-        <circle cx="15" cy="15" r="4" fill="{accent}"/>
-        <text class="mono" x="30" y="20"><tspan class="accent">DocQ</tspan></text>
-        <text class="mono-small" x="30" y="45">All format summarizer (Image/PDF/Video) via AI.</text>
-        <text class="mono-small" x="30" y="65">Stack: Python / ML / Flask</text>
+        {dot}
+        <text class="mono" x="30" y="20">{title_xml}</text>
+        <text class="mono-small" x="30" y="45">{proj["desc"]}</text>
+        <text class="mono-small" x="30" y="65"{meta_attr}>{proj["meta"]}</text>
     </g>"""
-    create_card_svg(f"assets/dark/project_2.svg" if is_dark else f"assets/project_2.svg", 395, 95, is_dark, p2, delay="5.6s")
+        out_path = f'assets/dark/{proj["filename"]}' if is_dark else f'assets/{proj["filename"]}'
+        create_card_svg(out_path, 395, 95, is_dark, card_content, is_live=proj["is_live"], delay=proj["delay"])
 
-    p3 = f"""
-    <g transform="translate(10, 10)">
-        <circle cx="15" cy="15" r="4" fill="{accent}"/>
-        <text class="mono" x="30" y="20"><tspan class="accent">Autonomous Drone GCS</tspan></text>
-        <text class="mono-small" x="30" y="45">Ground Control System for Pixhawk drones.</text>
-        <text class="mono-small" x="30" y="65">Stack: Python / OpenCV</text>
-    </g>"""
-    create_card_svg(f"assets/dark/project_3.svg" if is_dark else f"assets/project_3.svg", 395, 95, is_dark, p3, delay="5.7s")
-
-    p4 = f"""
-    <g transform="translate(10, 10)">
-        <circle cx="15" cy="15" r="4" fill="{accent}"/>
-        <text class="mono" x="30" y="20"><tspan class="accent">Voice Assistant</tspan></text>
-        <text class="mono-small" x="30" y="45">Intelligent agent via Google Speech &amp; OpenAI API.</text>
-        <text class="mono-small" x="30" y="65">Stack: Python / APIs</text>
-    </g>"""
-    create_card_svg(f"assets/dark/project_4.svg" if is_dark else f"assets/project_4.svg", 395, 95, is_dark, p4, delay="5.8s")
-
-    p5 = f"""
-    <g transform="translate(10, 10)">
-        <circle cx="15" cy="15" r="4" fill="{accent}"/>
-        <text class="mono" x="30" y="20"><tspan class="accent">Recipe Recommender</tspan></text>
-        <text class="mono-small" x="30" y="45">Suggests recipes based on available ingredients.</text>
-        <text class="mono-small" x="30" y="65">Stack: Python / ML / Flask</text>
-    </g>"""
-    create_card_svg(f"assets/dark/project_5.svg" if is_dark else f"assets/project_5.svg", 395, 95, is_dark, p5, delay="5.9s")
-
-    p6 = f"""
+    p11 = """
     <g transform="translate(10, 10)">
         <circle cx="15" cy="15" r="5" fill="#238636">
             <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
         </circle>
         <text class="mono" x="30" y="20"><tspan class="accent">Profile-site-2.0</tspan> [LIVE]</text>
-        <text class="mono-small" x="30" y="45">Personal developer portfolio web application.</text>
+        <text class="mono-small" x="30" y="45">Personal developer portfolio web application (Angular).</text>
         <text class="mono-small" x="30" y="65" fill="#238636">profile-site-2-0.onrender.com</text>
     </g>"""
-    create_card_svg(f"assets/dark/project_6.svg" if is_dark else f"assets/project_6.svg", 395, 95, is_dark, p6, is_live=True, delay="6.0s")
+    create_card_svg("assets/dark/project_11.svg" if is_dark else "assets/project_11.svg", 795, 95, is_dark, p11, is_live=True, delay="6.5s")
 
 
 def main():

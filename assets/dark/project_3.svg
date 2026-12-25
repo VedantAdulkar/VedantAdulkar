@@ -12,9 +12,9 @@
         
     <g transform="translate(10, 10)">
         <circle cx="15" cy="15" r="4" fill="#58a6ff"/>
-        <text class="mono" x="30" y="20"><tspan class="accent">Autonomous Drone GCS</tspan></text>
-        <text class="mono-small" x="30" y="45">Ground Control System for Pixhawk drones.</text>
-        <text class="mono-small" x="30" y="65">Stack: Python / OpenCV</text>
+        <text class="mono" x="30" y="20"><tspan class="accent">DesearchAI</tspan></text>
+        <text class="mono-small" x="30" y="45">Multi-agent AI research &amp; debate system.</text>
+        <text class="mono-small" x="30" y="65">Stack: FastAPI / React / FAISS / Ollama</text>
     </g>
         <rect width="395" height="95" fill="none" stroke="#30363d" stroke-width="1" rx="8" />
     </g>

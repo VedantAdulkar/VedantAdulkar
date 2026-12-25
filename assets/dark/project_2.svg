@@ -12,9 +12,9 @@
         
     <g transform="translate(10, 10)">
         <circle cx="15" cy="15" r="4" fill="#58a6ff"/>
-        <text class="mono" x="30" y="20"><tspan class="accent">DocQ</tspan></text>
-        <text class="mono-small" x="30" y="45">All format summarizer (Image/PDF/Video) via AI.</text>
-        <text class="mono-small" x="30" y="65">Stack: Python / ML / Flask</text>
+        <text class="mono" x="30" y="20"><tspan class="accent">ReviveCV</tspan></text>
+        <text class="mono-small" x="30" y="45">Git + CI/CD platform for career resumes.</text>
+        <text class="mono-small" x="30" y="65">Stack: FastAPI / React / Ollama</text>
     </g>
         <rect width="395" height="95" fill="none" stroke="#30363d" stroke-width="1" rx="8" />
     </g>
